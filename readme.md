@@ -13,19 +13,24 @@ Key features:
 - Morphological post-processing for layer continuity.
 
 ## 2. Repository Structure
-- `models/`: Contains the U-Net and Discriminator architecture definitions.
-- `weights/`: Pre-trained weights for the U-Net and Discriminator (.pth files).
-- `data/`: Sample synthetic and field IPR profiles for testing.
+- `nets/`: Contains the U-Net architecture.
+- `weights/`: Predict weights for the U-Net layer extractor (.pth files).
+- `test_imgs/`: Folder containing sample synthetic and field IPR profiles for testing.
 - `utils/`: Scripts for instantaneous phase computation and morphological filtering.
-- `predict_demo.py`: A minimal runnable script to reproduce extraction results on sample data.
+- `predict.py`: A minimal runnable script to reproduce extraction results on sample data.
 
 ## 3. Operational Reproducibility
 ### Prerequisites
 - Python 3.8+
 - PyTorch 2.0+
-- NumPy, Scikit-image, Matplotlib
+- NumPy, OpenCV (`opencv-python`), Pillow, Scikit-image, Matplotlib, tqdm
 
 ### Quick Start
-To run the extraction on the provided sample data:
+To quickly start extracting ice layers and bedrock interfaces from IPR profiles:
+
+1. Place your target IPR profile images into the `test_imgs/` directory.
+2. Ensure the pre-trained weights are placed in the `weights/` directory.
+3. Run the prediction script to perform automated batch inference, morphological post-processing, and coordinate axes plotting:
+
 ```bash
-python predict_demo.py --input ./data/sample_profile.png --output ./results/
+python predict.py
